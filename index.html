@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latihan Online ASAS 1 IPS Kelas 8 SMP - ala Pak @proyek</title>
+  <title>IPS Kelas 8 SMP — ala Pak @proyek (ASAS 1 • 2026/2027)</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -14,19 +14,19 @@
       --text-muted: #334155;
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #1d4ed8;
       --border-color: #cbd5e1;
       --correct-bg: #dcfce7;
       --correct-border: #15803d;
       --wrong-bg: #fee2e2;
       --wrong-border: #b91c1c;
-      --warn-bg: #fef3c7;
-      --warn-border: #b45309;
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -39,45 +39,24 @@
       background-color: var(--bg-page);
     }
 
-    .container {
-      width: 96%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 0 60px;
+    /* Top Timer Utility Bar */
+    .top-timer-bar {
+      background-color: #020617;
+      color: #e2e8f0;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 16px;
     }
 
-    /* Sticky Header & Timer Bar */
-    .sticky-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: #0f172a;
-      color: #ffffff;
-      padding: 12px 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      border-bottom: 3px solid var(--primary);
-    }
-
-    .header-inner {
+    .top-timer-inner {
       width: 96%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 18px;
-      line-height: 1.3;
-    }
-
-    .brand-sub {
+      gap: 10px;
       font-size: 14px;
-      color: #cbd5e1;
     }
 
     .timer-controls {
@@ -87,73 +66,275 @@
       gap: 8px;
     }
 
-    .timer-box {
-      background-color: #1e293b;
-      border: 2px solid #38bdf8;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 18px;
-      font-variant-numeric: tabular-nums;
+    .timer-readout {
+      background-color: #0f172a;
+      border: 1px solid #38bdf8;
       color: #f8fafc;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .timer-box.paused {
+    .timer-readout.paused {
       border-color: #facc15;
       color: #fef08a;
     }
 
-    .timer-box.disabled {
-      border-color: #94a3b8;
+    .timer-readout.disabled {
+      border-color: #64748b;
       color: #94a3b8;
       text-decoration: line-through;
     }
 
-    .btn-timer {
-      background-color: #334155;
-      color: #ffffff;
-      border: 1px solid #64748b;
-      padding: 7px 12px;
+    .btn-mini {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 4px 10px;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-timer:hover {
-      background-color: #475569;
+    .btn-mini:hover {
+      background-color: #334155;
     }
 
-    .progress-pill {
-      background-color: var(--primary);
+    /* Sticky Main Exam Header & Number Map */
+    .sticky-exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background-color: #0b1324;
       color: #ffffff;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .exam-header-inner {
+      width: 96%;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badge-asas {
+      background-color: #eab308;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 14px;
       padding: 6px 12px;
       border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
-    /* Intro & Student Identity Card */
-    .intro-card {
+    .main-exam-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .sub-exam-meta {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill-answered {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      color: #facc15;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+
+    .btn-map-toggle {
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-map-toggle:hover {
+      background-color: #273549;
+    }
+
+    .btn-finish-top {
+      background-color: #059669;
+      border: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-finish-top:hover {
+      background-color: #047857;
+    }
+
+    /* Number Map Box */
+    .number-map-panel {
+      display: block;
+      background-color: #060b16;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .number-map-panel.hidden {
+      display: none;
+    }
+
+    .map-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-belum {
+      background-color: #ffffff;
+      border: 1px solid #94a3b8;
+    }
+
+    .dot-terisi {
+      background-color: #1d4ed8;
+    }
+
+    .dot-benar {
+      background-color: #16a34a;
+    }
+
+    .dot-salah {
+      background-color: #dc2626;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 7px;
+    }
+
+    .map-num-btn {
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .map-num-btn:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+    }
+
+    .map-num-btn.active-current {
+      outline: 3px solid #38bdf8;
+      outline-offset: 1px;
+    }
+
+    .map-num-btn.status-terisi {
+      background-color: #1d4ed8;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .map-num-btn.status-benar {
+      background-color: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .map-num-btn.status-salah {
+      background-color: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    .container {
+      width: 96%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 0 64px;
+    }
+
+    .identity-card {
       background-color: var(--bg-card);
       border: 2px solid var(--border-color);
       border-radius: 12px;
-      padding: 22px;
-      margin-top: 18px;
+      padding: 20px;
       margin-bottom: 24px;
-    }
-
-    .intro-card h1 {
-      margin: 0 0 8px 0;
-      font-size: 22px;
-      color: var(--primary-dark);
     }
 
     .identity-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .identity-grid label {
@@ -169,7 +350,6 @@
       font-size: 16px;
       border: 2px solid #94a3b8;
       border-radius: 8px;
-      background-color: #ffffff;
       color: var(--text-main);
     }
 
@@ -181,6 +361,7 @@
       padding: 22px;
       margin-bottom: 24px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 290px;
       page-break-inside: avoid;
     }
 
@@ -211,7 +392,6 @@
       font-weight: 700;
     }
 
-    /* Distinct Passage Container */
     .passage-box {
       background-color: var(--bg-passage);
       border-left: 5px solid var(--border-passage);
@@ -282,7 +462,6 @@
       color: var(--text-main);
     }
 
-    /* Vertical Options List */
     .options-list {
       display: flex;
       flex-direction: column;
@@ -333,7 +512,6 @@
       border-color: var(--wrong-border) !important;
     }
 
-    /* Benar/Salah & Menjodohkan Rows */
     .sub-item-list {
       display: flex;
       flex-direction: column;
@@ -395,7 +573,6 @@
       font-weight: 600;
     }
 
-    /* Explanation Box */
     .explanation-box {
       display: none;
       margin-top: 16px;
@@ -417,7 +594,6 @@
       font-size: 17px;
     }
 
-    /* Action Buttons & Result Panel */
     .bottom-actions {
       display: flex;
       flex-wrap: wrap;
@@ -427,7 +603,7 @@
     }
 
     .btn-primary {
-      background-color: var(--primary);
+      background-color: #059669;
       color: #ffffff;
       border: none;
       padding: 14px 28px;
@@ -435,11 +611,10 @@
       font-weight: 700;
       border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
     }
 
     .btn-primary:hover {
-      background-color: var(--primary-dark);
+      background-color: #047857;
     }
 
     .btn-secondary {
@@ -474,7 +649,6 @@
       margin: 8px 0;
     }
 
-    /* Print A4 Optimization */
     @media print {
       body {
         background-color: #ffffff !important;
@@ -483,9 +657,9 @@
         line-height: 1.5;
       }
 
-      .sticky-header,
-      .bottom-actions,
-      .btn-timer {
+      .top-timer-bar,
+      .sticky-exam-header,
+      .bottom-actions {
         display: none !important;
       }
 
@@ -506,8 +680,6 @@
       .passage-box {
         background-color: #f5f5f5 !important;
         border-left: 3pt solid #000000;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
       }
 
       .option-card {
@@ -521,28 +693,52 @@
 </head>
 <body>
 
-  <header class="sticky-header">
-    <div class="header-inner">
-      <div>
-        <div class="brand-title">LATIHAN ASAS 1 IPS KELAS 8 SMP</div>
-        <div class="brand-sub">Pak @proyek 08986886061 bukan guru SMP • 50 Soal Interaktif</div>
-      </div>
+  <div class="top-timer-bar">
+    <div class="top-timer-inner">
+      <div>Waktu Pengerjaan: 100 Menit (otomatis mulai saat klik pilihan jawaban pertama)</div>
       <div class="timer-controls">
-        <div class="progress-pill" id="progressPill">Terjawab: 0 / 50</div>
-        <div class="timer-box" id="timerDisplay" title="Timer otomatis mulai saat klik opsi pertama">100:00</div>
-        <button type="button" class="btn-timer" id="btnPauseResume" onclick="togglePauseTimer()">Jeda</button>
-        <button type="button" class="btn-timer" id="btnDisableTimer" onclick="toggleDisableTimer()">Matikan Timer</button>
-        <button type="button" class="btn-timer" id="btnResetTimer" onclick="resetTimer()">Reset</button>
+        <span class="timer-readout" id="timerDisplay">100:00</span>
+        <button type="button" class="btn-mini" id="btnPauseResume" onclick="togglePauseTimer()">Jeda</button>
+        <button type="button" class="btn-mini" id="btnDisableTimer" onclick="toggleDisableTimer()">Matikan Timer</button>
+        <button type="button" class="btn-mini" id="btnResetTimer" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky-exam-header">
+    <div class="exam-header-inner">
+      <div class="title-row">
+        <span class="badge-asas">ASAS 1 • 2026/2027</span>
+        <div>
+          <h1 class="main-exam-title">IPS Kelas 8 SMP — ala Pak @proyek</h1>
+          <div class="sub-exam-meta">Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi</div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="pill-answered" id="progressPill">Terjawab: 0 / 50</div>
+        <button type="button" class="btn-map-toggle" id="btnToggleMap" onclick="toggleNumberMap()">Peta Nomor (1–50)</button>
+        <button type="button" class="btn-finish-top" onclick="submitQuiz()">Selesai &amp; Koreksi Semua</button>
+      </div>
+
+      <div class="number-map-panel" id="numberMapPanel">
+        <div class="map-top-row">
+          <div>Klik nomor untuk melompat langsung ke soal tersebut:</div>
+          <div class="legend-list">
+            <span class="legend-item"><span class="legend-dot dot-belum"></span> Belum</span>
+            <span class="legend-item"><span class="legend-dot dot-terisi"></span> Terisi</span>
+            <span class="legend-item"><span class="legend-dot dot-benar"></span> Benar</span>
+            <span class="legend-item"><span class="legend-dot dot-salah"></span> Salah/Kurang</span>
+          </div>
+        </div>
+        <div class="map-grid" id="numberMapGrid"></div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="intro-card">
-      <h1>Asesmen Sumatif Akhir Semester (ASAS) 1 — Ilmu Pengetahuan Sosial</h1>
-      <p>
-        <strong>Petunjuk Pengerjaan:</strong> Bacalah setiap wacana dengan saksama sebelum menjawab. Paket latihan ini terdiri atas <strong>35 soal Pilihan Ganda</strong> (pilih 1 jawaban), <strong>11 soal Pilihan Ganda Kompleks</strong> (pilih 2 jawaban benar), <strong>2 soal Menjodohkan</strong>, dan <strong>2 soal Benar-Salah</strong>. Penghitung waktu mundur (100 menit) otomatis berjalan begitu Anda mengeklik salah satu pilihan jawaban pertama.
-      </p>
+    <section class="identity-card">
+      <strong>Identitas Peserta Latihan:</strong>
       <div class="identity-grid">
         <div>
           <label for="studentName">Nama Lengkap Siswa</label>
@@ -558,7 +754,7 @@
     <div id="quizContainer"></div>
 
     <div class="bottom-actions">
-      <button type="button" class="btn-primary" onclick="submitQuiz()">Selesai &amp; Periksa Semua Jawaban</button>
+      <button type="button" class="btn-primary" onclick="submitQuiz()">Selesai &amp; Koreksi Semua</button>
       <button type="button" class="btn-secondary" onclick="window.print()">Cetak Lembar Soal (A4)</button>
     </div>
 
@@ -567,13 +763,12 @@
       <div id="studentSummary" style="font-weight:700; margin-bottom:8px;"></div>
       <div class="score-big" id="finalScore">0</div>
       <p id="scoreDetail"></p>
-      <p style="color:#334155; font-size:15.5px;">Gulir ke atas untuk melihat pencocokan kunci jawaban berwarna hijau/merah beserta pembahasan lengkap pada setiap nomor soal.</p>
+      <p style="color:#334155; font-size:15.5px;">Peta nomor di bagian atas dan tiap kartu soal telah menampilkan status benar/salah serta pembahasan lengkap.</p>
     </section>
   </main>
 
   <script>
     const quizData = [
-      // NO 1: PG - Peran konektivitas dan pendapatan petani (C3)
       {
         no: 1,
         type: "pg",
@@ -593,8 +788,6 @@
         answer: 1,
         explanation: "Pembangunan jalan beraspal menghubungkan sentra produksi langsung ke jalur distribusi utama. Hal ini memangkas biaya transportasi tambahan (ojek pikul) dan menjaga kualitas kesegaran komoditas pertanian sehingga pendapatan bersih petani meningkat."
       },
-
-      // NO 2: PG - Peran konektivitas dan pendapatan petani (C4)
       {
         no: 2,
         type: "pg",
@@ -614,8 +807,6 @@
         answer: 0,
         explanation: "Dalam analisis ekonomi produksi dan distribusi, total keuntungan = penerimaan total dikurangi biaya total. Penurunan biaya angkut (dari Rp450.000 menjadi Rp175.000) secara langsung menurunkan biaya total, sementara berkurangnya buah memar menjaga penerimaan penjualan tetap maksimal."
       },
-
-      // NO 3: PG - Program angkutan umum (C4)
       {
         no: 3,
         type: "pg",
@@ -653,8 +844,6 @@
         answer: 1,
         explanation: "Dari tahun 2023 ke 2026, penumpang bus naik dari 14.200 menjadi 36.400 orang. Seiring itu, kendaraan pribadi turun dari 4.850 menjadi 2.910 unit (turun 1.940 unit atau 40%), dan kadar polutan CO turun dari 8,4 ppm menjadi 4,1 ppm (turun lebih dari 50%)."
       },
-
-      // NO 4: PG - Program angkutan umum diagram garis (C3)
       {
         no: 4,
         type: "pg",
@@ -701,8 +890,6 @@
         answer: 2,
         explanation: "Jumlah kendaraan tahun 2022 = 7.000 unit, dan tahun 2025 = 4.000 unit. Besar penurunan = 7.000 - 4.000 = 3.000 unit. Persentase penurunan = (3.000 / 7.000) × 100% = 42,857% atau dibulatkan menjadi 42,86%."
       },
-
-      // NO 5: PGK - Dampak negatif konektivitas (C4)
       {
         no: 5,
         type: "pgk",
@@ -722,8 +909,6 @@
         answer: [0, 1],
         explanation: "Dua dampak negatif yang dijelaskan secara eksplisit dalam wacana adalah penyusutan lahan sawah produktif (alih fungsi lahan) dan kepadatan/risiko kecelakaan di jalan desa yang sempit akibat limpahan kendaraan keluar tol."
       },
-
-      // NO 6: PGK - Konektivitas dan desa wisata (C4)
       {
         no: 6,
         type: "pgk",
@@ -743,8 +928,6 @@
         answer: [0, 1],
         explanation: "Perbaikan akses jalan mempermudah kedatangan wisatawan (jumlah kunjungan naik 3 kali lipat) dan memicu tumbuhnya ekonomi kreatif warga lokal seperti homestay, warung kuliner, dan jasa pemandu wisata."
       },
-
-      // NO 7: PGK - Dampak positif konektivitas pelabuhan dan jalan penghubung (C3)
       {
         no: 7,
         type: "pgk",
@@ -764,8 +947,6 @@
         answer: [0, 1],
         explanation: "Integrasi pelabuhan dan jalan penghubung memperlancar distribusi ekspor/antarpulau secara efisien serta mendorong tumbuhnya sektor ekonomi pendukung (cold storage, ekspedisi, bengkel) yang menciptakan lapangan kerja."
       },
-
-      // NO 8: PGK - Konektivitas dan budaya (C4)
       {
         no: 8,
         type: "pgk",
@@ -785,8 +966,6 @@
         answer: [0, 1],
         explanation: "Konektivitas membawa dampak ganda pada budaya: secara positif memperluas promosi dan inovasi seni lokal, namun secara negatif berpotensi mengikis penggunaan bahasa daerah dan kearifan lokal jika tidak ada filter budaya."
       },
-
-      // NO 9: PG - Peran konektivitas dalam ekonomi alur sebab-akibat (C4)
       {
         no: 9,
         type: "pg",
@@ -806,8 +985,6 @@
         answer: 0,
         explanation: "Alur kausalitas ekonomi yang benar dimulai dari kelancaran akses transportasi (1), yang menurunkan biaya distribusi sekaligus memudahkan pembeli menjangkau lokasi (2), sehingga meningkatkan volume penjualan (3), dan akhirnya menaikkan pendapatan warga (4)."
       },
-
-      // NO 10: PG - Peran konektivitas dalam sosial simpulan seimbang (C5)
       {
         no: 10,
         type: "pg",
@@ -825,10 +1002,8 @@
           "Tingginya sikap individualistis masyarakat desa disebabkan oleh rendahnya tingkat pendidikan warga, bukan karena perubahan pola mobilitas harian."
         ],
         answer: 0,
-        explanation: "Simpulan yang seimbang (level C5) harus merangkum kedua sisi: manfaat positif (kemudahan akses pendidikan, kesehatan, keterbukaan wawasan) dan tantangan negatif (berkurangnya partisipasi kerja bakti/gotong royong serta munculnya individualisme)."
+        explanation: "Simpulan yang seimbang merangkum kedua sisi: manfaat positif (kemudahan akses pendidikan, kesehatan, keterbukaan wawasan) dan tantangan negatif (berkurangnya partisipasi kerja bakti/gotong royong serta munculnya individualisme)."
       },
-
-      // NO 11: PG - Dampak negatif konektivitas jalan lingkar (C4)
       {
         no: 11,
         type: "pg",
@@ -848,8 +1023,6 @@
         answer: 0,
         explanation: "Wacana secara jelas menguraikan dua dampak negatif berantai: maraknya pengurukan sawah subur untuk bangunan komersial (alih fungsi lahan) dan munculnya hambatan samping yang memicu titik kemacetan baru."
       },
-
-      // NO 12: PG - Dampak negatif konektivitas alih fungsi lahan rekomendasi (C5)
       {
         no: 12,
         type: "pg",
@@ -869,8 +1042,6 @@
         answer: 0,
         explanation: "Pengendalian alih fungsi lahan yang efektif memadukan regulasi zonasi yang mengikat (penetapan LP2B dan larangan izin bangunan di zona hijau) dengan insentif ekonomi agar petani tetap sejahtera mempertahankan sawahnya."
       },
-
-      // NO 13: PG - Konektivitas digital (C3)
       {
         no: 13,
         type: "pg",
@@ -890,8 +1061,6 @@
         answer: 0,
         explanation: "Konektivitas digital menghubungkan produsen dan konsumen tanpa terhalang jarak fisik melalui internet, media sosial, dan lokapasar, sehingga UMKM desa mampu menjangkau pasar nasional."
       },
-
-      // NO 14: PG - Prioritas pembangunan konektivitas (C5)
       {
         no: 14,
         type: "pg",
@@ -911,8 +1080,6 @@
         answer: 0,
         explanation: "Dalam penentuan prioritas pembangunan infrastruktur publik, pertimbangan utama meliputi tingkat kerusakan (urgensi), jarak akses menuju pusat ekonomi, dan besarnya jumlah masyarakat/petani yang menerima manfaat langsung (620 KK vs 140 KK)."
       },
-
-      // NO 15: Benar-Salah - Perbedaan bank dan lembaga keuangan bukan bank (C5)
       {
         no: 15,
         type: "bs",
@@ -939,8 +1106,6 @@
         ],
         explanation: "Pernyataan 1 Benar karena penghimpunan dana langsung berupa tabungan/giro/deposito adalah ciri khas perbankan. Pernyataan 2 Salah karena asuransi dan dana pensiun menghimpun dana lewat premi atau iuran berkala, bukan rekening giro/tabungan. Pernyataan 3 Benar karena Pegadaian adalah LKBB yang menyalurkan kredit berbasis gadai barang."
       },
-
-      // NO 16: PG - Klasifikasi lembaga keuangan bukan bank (C3)
       {
         no: 16,
         type: "pg",
@@ -960,8 +1125,6 @@
         answer: 0,
         explanation: "PT Pegadaian, Perusahaan Asuransi, dan Dana Pensiun adalah Lembaga Keuangan Bukan Bank (LKBB). Sementara BRI, BPD DIY, Bank Mandiri, BSI, BPR, dan BNI merupakan lembaga keuangan bank."
       },
-
-      // NO 17: PGK - Cara penghimpunan dana oleh LKBB (C4)
       {
         no: 17,
         type: "pgk",
@@ -981,8 +1144,6 @@
         answer: [0, 1],
         explanation: "Lembaga keuangan bukan bank (LKBB) menghimpun dana tidak secara langsung melalui tabungan/giro/deposito, melainkan melalui premi (asuransi) dan iuran berkala (dana pensiun)."
       },
-
-      // NO 18: Menjodohkan - Jenis bank menurut kepemilikan (C4)
       {
         no: 18,
         type: "match",
@@ -1007,8 +1168,6 @@
         ],
         explanation: "Bank Mandiri & BNI saham mayoritasnya dimiliki pemerintah pusat (BUMN). Bank BPD DIY & Bank Jateng dimiliki pemerintah provinsi (BPD). BCA & Bank Danamon dimiliki swasta nasional. Citibank & HSBC merupakan cabang bank milik asing."
       },
-
-      // NO 19: PG - Peran lembaga keuangan dalam pembangunan ekonomi (C4)
       {
         no: 19,
         type: "pg",
@@ -1028,8 +1187,6 @@
         answer: 0,
         explanation: "Lembaga keuangan berperan sebagai lembaga intermediasi yang menyalurkan dana kepada pelaku usaha produktif (UMKM), sehingga kapasitas produksi meningkat dan tercipta lapangan kerja baru di daerah."
       },
-
-      // NO 20: PG - Menghitung persentase peningkatan tenaga kerja UMKM (C3)
       {
         no: 20,
         type: "pg",
@@ -1065,8 +1222,6 @@
         answer: 0,
         explanation: "Jumlah tenaga kerja meningkat dari 1.600 orang menjadi 2.080 orang. Pertambahan = 2.080 - 1.600 = 480 orang. Persentase peningkatan = (480 / 1.600) × 100% = 30%. Ini membuktikan peran lembaga keuangan dalam memperluas kesempatan kerja melalui dukungan modal UMKM."
       },
-
-      // NO 21: PG - Pemilihan lembaga keuangan menabung dan meminjam modal (C5)
       {
         no: 21,
         type: "pg",
@@ -1086,8 +1241,6 @@
         answer: 0,
         explanation: "Bank umum memiliki fungsi ganda menghimpun dana masyarakat (tabungan yang mudah ditarik via ATM/mobile banking) dan menyalurkan kredit modal usaha (seperti KUR), sehingga paling sesuai dengan kebutuhan Pak Hendra."
       },
-
-      // NO 22: PG - Koperasi simpan pinjam vs bank umum (C4)
       {
         no: 22,
         type: "pg",
@@ -1107,8 +1260,6 @@
         answer: 0,
         explanation: "Keunggulan khas koperasi simpan pinjam dibanding bank komersial terletak pada prinsip keanggotaan dan kekeluargaan: pemilik sekaligus pengguna jasa adalah anggota, dan laba (SHU) dikembalikan kepada anggota, bukan kepada pemegang saham luar."
       },
-
-      // NO 23: PG - Pemilihan lembaga keuangan dana mendesak dengan jaminan barang (C5)
       {
         no: 23,
         type: "pg",
@@ -1126,10 +1277,8 @@
           "Pasar modal (bursa efek), karena melayani gadai perhiasan emas masyarakat secara langsung di loket pelayanan."
         ],
         answer: 0,
-        explanation: "Pegadaian adalah lembaga keuangan resmi dengan proses pencairan paling cepat (hitam di atas putih saat itu juga) menggunakan hukum gadai barang bergerak (emas/elektronik) tanpa mengalihkan kepemilikan permanen selama ditebus sesuai jatuh tempo."
+        explanation: "Pegadaian adalah lembaga keuangan resmi dengan proses pencairan paling cepat menggunakan hukum gadai barang bergerak (emas/elektronik) tanpa mengalihkan kepemilikan permanen selama ditebus sesuai jatuh tempo."
       },
-
-      // NO 24: PG - Pinjaman online ilegal (C5)
       {
         no: 24,
         type: "pg",
@@ -1147,10 +1296,8 @@
           "Menghindari seluruh layanan perbankan resmi karena menganggap semua transaksi keuangan digital memiliki bunga yang mencekik."
         ],
         answer: 0,
-        explanation: "Langkah bijak dan rasional menghadapi pinjaman digital adalah prinsip '2L' (Legal dan Logis): mengecek izin resmi di OJK, memahami transparansi bunga/tenor sesuai kemampuan bayar, dan menjaga keamanan data pribadi."
+        explanation: "Langkah bijak dan rasional menghadapi pinjaman digital adalah mengecek izin resmi di OJK, memahami transparansi bunga/tenor sesuai kemampuan bayar, dan menjaga keamanan data pribadi."
       },
-
-      // NO 25: PG - Bank Syariah vs Bank Konvensional (C3)
       {
         no: 25,
         type: "pg",
@@ -1168,10 +1315,8 @@
           "Bank syariah tidak menyalurkan pembiayaan untuk sektor usaha produktif, sedangkan bank konvensional hanya melayani transaksi zakat dan wakaf."
         ],
         answer: 0,
-        explanation: "Perbedaan paling fundamental antara bank konvensional dan bank syariah adalah mekanisme imbal hasil: bank konvensional berbasis bunga (interest), sedangkan bank syariah berbasis akad syariah seperti bagi hasil (mudharabah/musyarakah) dan margin jual beli (murabahah)."
+        explanation: "Perbedaan paling fundamental antara bank konvensional dan bank syariah adalah mekanisme imbal hasil: bank konvensional berbasis bunga, sedangkan bank syariah berbasis akad syariah seperti bagi hasil dan margin jual beli."
       },
-
-      // NO 26: PG - Fungsi lembaga keuangan dalam kehidupan sehari-hari (C5)
       {
         no: 26,
         type: "pg",
@@ -1189,10 +1334,8 @@
           "Berfungsi membatasi konsumsi masyarakat dengan cara menahan seluruh uang tabungan agar tidak dapat digunakan bertransaksi."
         ],
         answer: 0,
-        explanation: "Wacana merangkum empat fungsi utama lembaga keuangan secara utuh: (1) menghimpun dana (tabungan), (2) menyalurkan dana (kredit usaha), (3) melancarkan lalu lintas pembayaran (transfer/tagihan), dan (4) pengalihan/pengelolaan risiko (asuransi)."
+        explanation: "Wacana merangkum empat fungsi utama lembaga keuangan secara utuh: menghimpun dana (tabungan), menyalurkan dana (kredit usaha), melancarkan lalu lintas pembayaran (transfer/tagihan), dan pengelolaan risiko (asuransi)."
       },
-
-      // NO 27: PGK - Perusahaan pembiayaan (leasing) (C4)
       {
         no: 27,
         type: "pgk",
@@ -1210,10 +1353,8 @@
           "Mengabaikan kelengkapan isi kontrak perjanjian asalkan uang muka yang disetorkan bernilai paling kecil."
         ],
         answer: [0, 1],
-        explanation: "Pertimbangan ekonomis yang rasional dalam memilih perusahaan pembiayaan (leasing) meliputi kemampuan membayar angsuran rutin berdasarkan arus kas (1) serta transparansi/perbandingan total biaya bunga, administrasi, dan legalitas OJK (2)."
+        explanation: "Pertimbangan ekonomis yang rasional dalam memilih perusahaan pembiayaan (leasing) meliputi kemampuan membayar angsuran rutin berdasarkan arus kas serta transparansi total biaya bunga, administrasi, dan legalitas OJK."
       },
-
-      // NO 28: PG - Deforestasi & Karhutla di Kalimantan dan Sumatra (C3)
       {
         no: 28,
         type: "pg",
@@ -1231,10 +1372,8 @@
           "Kabut asap dapat diatasi secara permanen hanya dengan membagikan masker gratis tanpa perlu menghentikan pembukaan lahan dengan api."
         ],
         answer: 0,
-        explanation: "Faktor utama karhutla di Sumatra dan Kalimantan adalah aktivitas manusia berupa pembukaan lahan dengan cara membakar (land clearing) yang murah. Pencegahan mendasarnya adalah penegakan hukum dan kewajiban teknik Pembukaan Lahan Tanpa Bakar (PLTB)."
+        explanation: "Faktor utama karhutla di Sumatra dan Kalimantan adalah aktivitas manusia berupa pembukaan lahan dengan cara membakar yang murah. Pencegahan mendasarnya adalah penegakan hukum dan kewajiban Pembukaan Lahan Tanpa Bakar (PLTB)."
       },
-
-      // NO 29: PG - Kerusakan terumbu karang & overfishing (C4)
       {
         no: 29,
         type: "pg",
@@ -1252,10 +1391,8 @@
           "Menurunnya hasil tangkapan nelayan tradisional disebabkan oleh berkurangnya kadar garam air laut akibat curah hujan tinggi."
         ],
         answer: 0,
-        explanation: "Terumbu karang adalah rumah dan tempat pemijahan (nursery ground) ikan. Ketika karang hancur akibat bom/racun dan ikan muda ikut habis dikeruk pukat harimau (overfishing), siklus regenerasi ikan terputus sehingga nelayan kecil kehilangan tangkapan di pesisir."
+        explanation: "Terumbu karang adalah tempat pemijahan ikan. Ketika karang hancur akibat bom/racun dan ikan muda ikut habis dikeruk pukat harimau (overfishing), siklus regenerasi ikan terputus sehingga nelayan kecil kehilangan tangkapan di pesisir."
       },
-
-      // NO 30: PGK - Alih fungsi lahan pertanian menjadi industri/perumahan (C4)
       {
         no: 30,
         type: "pgk",
@@ -1275,8 +1412,6 @@
         answer: [0, 1],
         explanation: "Penyelesaian alih fungsi lahan harus menyentuh aspek regulasi (penegakan RTRW/zona hijau) dan aspek ekonomi petani (peningkatan produktivitas serta jaminan harga agar bertani tetap menguntungkan)."
       },
-
-      // NO 31: PG - Perubahan iklim: banjir, longsor, dan kekeringan (C4)
       {
         no: 31,
         type: "pg",
@@ -1294,10 +1429,8 @@
           "Fenomena El Nino menyebabkan curah hujan turun terus-menerus sepanjang tahun sehingga petani tidak pernah mengalami kekeringan."
         ],
         answer: 0,
-        explanation: "Perubahan iklim mengganggu keseimbangan siklus air (hidrologi) dan dinamika suhu samudra (seperti El Nino/La Nina), yang berakibat pada cuaca ekstrem dua sisi: hujan sangat lebat (banjir/longsor) dan kemarau panjang (kekeringan/gagal panen)."
+        explanation: "Perubahan iklim mengganggu keseimbangan siklus air dan dinamika suhu samudra, yang berakibat pada cuaca ekstrem dua sisi: hujan sangat lebat (banjir/longsor) dan kemarau panjang (kekeringan/gagal panen)."
       },
-
-      // NO 32: Menjodohkan - Potensi SDA berbagai daerah (C3)
       {
         no: 32,
         type: "match",
@@ -1322,8 +1455,6 @@
         ],
         explanation: "Bangka Belitung terkenal sebagai penghasil utama timah; Mimika (Papua) kaya akan tambang tembaga dan emas; Kalimantan Timur memiliki cadangan batu bara dan gas alam besar; Maluku merupakan penghasil utama rempah cengkih dan pala."
       },
-
-      // NO 33: PGK - SDA tidak terbarukan (C3)
       {
         no: 33,
         type: "pgk",
@@ -1343,8 +1474,6 @@
         answer: [0, 1],
         explanation: "Minyak bumi, gas alam, dan bauksit adalah bahan tambang/mineral yang jumlahnya terbatas dan memerlukan waktu jutaan tahun untuk terbentuk kembali sehingga tergolong SDA tidak terbarukan."
       },
-
-      // NO 34: PG - Menghitung perkiraan umur cadangan tambang (C3)
       {
         no: 34,
         type: "pg",
@@ -1364,8 +1493,6 @@
         answer: 1,
         explanation: "Perkiraan umur cadangan tambang = Total cadangan terbukti ÷ Produksi per tahun = 42.000.000 ton ÷ 3.500.000 ton/tahun = 12 tahun."
       },
-
-      // NO 35: PG - Rekomendasi pengelolaan tambang agar bermanfaat jangka panjang (C5)
       {
         no: 35,
         type: "pg",
@@ -1383,10 +1510,8 @@
           "Menghentikan seluruh kegiatan pendidikan kejuruan agar generasi muda fokus bekerja sebagai buruh tambang selama cadangan masih ada."
         ],
         answer: 0,
-        explanation: "SDA tidak terbarukan harus dikelola dengan prinsip pembangunan berkelanjutan: mengonversi modal alam yang habis (depletable) menjadi modal manusia (pendidikan/keterampilan) dan modal ekonomi terbarukan (pertanian, pariwisata, industri hilir)."
+        explanation: "SDA tidak terbarukan harus dikelola dengan prinsip pembangunan berkelanjutan: mengonversi modal alam yang habis menjadi modal manusia (pendidikan/keterampilan) dan modal ekonomi terbarukan (pertanian, pariwisata, industri hilir)."
       },
-
-      // NO 36: PG - Penilaian lahan bekas tambang terbuka / reklamasi (C5)
       {
         no: 36,
         type: "pg",
@@ -1404,10 +1529,8 @@
           "Perusahaan tidak bersalah selama sudah membayar pajak penjualan hasil tambang kepada pemerintah pusat."
         ],
         answer: 0,
-        explanation: "Dalam prinsip pengelolaan SDA berkelanjutan dan UU Minerba, setiap perusahaan tambang wajib melakukan reklamasi (penataan kembali lahan) dan revegetasi (penanaman kembali) pascatambang agar lahan aman dan produktif kembali."
+        explanation: "Dalam prinsip pengelolaan SDA berkelanjutan dan aturan pertambangan, setiap perusahaan tambang wajib melakukan reklamasi dan revegetasi pascatambang agar lahan aman dan produktif kembali."
       },
-
-      // NO 37: PG - Pariwisata berbasis warga daerah (C5)
       {
         no: 37,
         type: "pg",
@@ -1425,10 +1548,8 @@
           "Menaikkan tarif tiket masuk desa wisata setinggi mungkin agar hanya wisatawan mancanegara yang dapat berkunjung."
         ],
         answer: 0,
-        explanation: "Pariwisata berbasis masyarakat (Community-Based Tourism) menempatkan warga lokal sebagai subjek dan pengelola utama (via BUMDes, homestay, kuliner, pemandu, dan kemitraan wajib bagi investor) sehingga perputaran ekonomi dinikmati warga setempat."
+        explanation: "Pariwisata berbasis masyarakat menempatkan warga lokal sebagai subjek dan pengelola utama (via BUMDes, homestay, kuliner, pemandu, dan kemitraan wajib bagi investor) sehingga perputaran ekonomi dinikmati warga setempat."
       },
-
-      // NO 38: PG - Mitigasi struktural berdasarkan gambar kegiatan (C3)
       {
         no: 38,
         type: "pg",
@@ -1441,7 +1562,6 @@
         imageUrl: "data:image/svg+xml;utf8," + encodeURIComponent(`
           <svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220">
             <rect width="560" height="220" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-            <!-- Panel 1 -->
             <rect x="15" y="15" width="122" height="190" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
             <text x="76" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f766e">Gambar (1)</text>
             <polygon points="35,130 55,80 95,80 115,130" fill="#64748b"/>
@@ -1449,7 +1569,6 @@
             <text x="76" y="155" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Pembangunan</text>
             <text x="76" y="170" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Dam Sabo</text>
             <text x="76" y="185" font-family="Arial" font-size="11" text-anchor="middle" fill="#334155">Penahan Lahar</text>
-            <!-- Panel 2 -->
             <rect x="150" y="15" width="122" height="190" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
             <text x="211" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">Gambar (2)</text>
             <rect x="175" y="65" width="72" height="55" rx="4" fill="#e2e8f0" stroke="#475569"/>
@@ -1457,7 +1576,6 @@
             <text x="211" y="155" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Penyusunan</text>
             <text x="211" y="170" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Peraturan</text>
             <text x="211" y="185" font-family="Arial" font-size="11" text-anchor="middle" fill="#334155">Tata Ruang</text>
-            <!-- Panel 3 -->
             <rect x="285" y="15" width="122" height="190" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
             <text x="346" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">Gambar (3)</text>
             <circle cx="346" cy="85" r="16" fill="#0284c7"/>
@@ -1465,7 +1583,6 @@
             <text x="346" y="155" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Simulasi &amp;</text>
             <text x="346" y="170" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Edukasi Siswa</text>
             <text x="346" y="185" font-family="Arial" font-size="11" text-anchor="middle" fill="#334155">Siaga Gempa</text>
-            <!-- Panel 4 -->
             <rect x="420" y="15" width="125" height="190" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
             <text x="482" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">Gambar (4)</text>
             <rect x="452" y="65" width="60" height="60" fill="#fef3c7" stroke="#b45309"/>
@@ -1486,8 +1603,6 @@
         answer: 0,
         explanation: "Mitigasi struktural adalah upaya mengurangi risiko bencana melalui pembangunan prasarana fisik dan rekayasa teknologi (seperti dam sabo, tanggul banjir, pemecah gelombang). Gambar (2), (3), dan (4) merupakan mitigasi nonstruktural."
       },
-
-      // NO 39: PG - Mitigasi nonstruktural banjir tahunan (C4)
       {
         no: 39,
         type: "pg",
@@ -1507,8 +1622,6 @@
         answer: 0,
         explanation: "Mitigasi nonstruktural menekankan pada kebijakan/peraturan (larangan mendirikan bangunan di sempadan sungai & membuang sampah), pemetaan jalur evakuasi, dan edukasi/pemberdayaan masyarakat siaga bencana."
       },
-
-      // NO 40: PGK - Mitigasi struktural dan nonstruktural peraturan pemerintah (C4)
       {
         no: 40,
         type: "pgk",
@@ -1528,8 +1641,6 @@
         answer: [0, 1],
         explanation: "Peraturan tata ruang (RTRW) dan program edukasi/simulasi SPAB merupakan upaya nonfisik berupa kebijakan dan peningkatan kesadaran (mitigasi nonstruktural), sedangkan pembangunan shelter dan pipa drainase adalah mitigasi struktural."
       },
-
-      // NO 41: PG - Evaluasi kombinasi mitigasi struktural dan nonstruktural tsunami (C5)
       {
         no: 41,
         type: "pg",
@@ -1549,8 +1660,6 @@
         answer: 0,
         explanation: "Mitigasi struktural (bukit evakuasi, mangrove, pemecah gelombang) dan nonstruktural (literasi tanda bahaya, rambu jelas, simulasi rutin) saling melengkapi. Fasilitas fisik terbaik sekalipun tidak optimal jika perilaku masyarakat masih keliru saat krisis terjadi."
       },
-
-      // NO 42: PG - Klasifikasi upaya mitigasi perubahan iklim dari gambar (C3)
       {
         no: 42,
         type: "pg",
@@ -1563,14 +1672,12 @@
         imageUrl: "data:image/svg+xml;utf8," + encodeURIComponent(`
           <svg xmlns="http://www.w3.org/2000/svg" width="560" height="215" viewBox="0 0 560 215">
             <rect width="560" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-            <!-- A -->
             <rect x="15" y="15" width="122" height="185" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
             <text x="76" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">Kegiatan A</text>
             <rect x="42" y="65" width="68" height="45" fill="#94a3b8"/>
             <text x="76" y="135" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Meninggikan</text>
             <text x="76" y="150" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Tanggul Laut</text>
             <text x="76" y="168" font-family="Arial" font-size="10.5" text-anchor="middle" fill="#334155">(Cegah Banjir Rob)</text>
-            <!-- B -->
             <rect x="150" y="15" width="122" height="185" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
             <text x="211" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f766e">Kegiatan B</text>
             <polygon points="180,105 211,65 242,105" fill="#0284c7"/>
@@ -1578,14 +1685,12 @@
             <text x="211" y="135" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Pemasangan</text>
             <text x="211" y="150" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Panel Surya</text>
             <text x="211" y="168" font-family="Arial" font-size="10.5" text-anchor="middle" fill="#334155">(Energi Terbarukan)</text>
-            <!-- C -->
             <rect x="285" y="15" width="122" height="185" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
             <text x="346" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">Kegiatan C</text>
             <ellipse cx="346" cy="90" rx="28" ry="18" fill="#38bdf8"/>
             <text x="346" y="135" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Membuat Embung</text>
             <text x="346" y="150" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Penampung Air</text>
             <text x="346" y="168" font-family="Arial" font-size="10.5" text-anchor="middle" fill="#334155">(Hadapi Kemarau)</text>
-            <!-- D -->
             <rect x="420" y="15" width="125" height="185" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
             <text x="482" y="38" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">Kegiatan D</text>
             <rect x="455" y="70" width="54" height="38" fill="#a3e635"/>
@@ -1605,8 +1710,6 @@
         answer: 0,
         explanation: "Mitigasi perubahan iklim bertujuan mengurangi sumber emisi gas rumah kaca (seperti beralih ke energi surya pada Kegiatan B). Sementara Kegiatan A, C, dan D merupakan bentuk adaptasi (penyesuaian terhadap dampak perubahan iklim)."
       },
-
-      // NO 43: PG - Membedakan upaya mitigasi dan adaptasi perubahan iklim (C4)
       {
         no: 43,
         type: "pg",
@@ -1626,8 +1729,6 @@
         answer: 0,
         explanation: "Reboisasi mangrove menyerap CO2 dari atmosfer (mitigasi), sedangkan membangun rumah panggung adalah penyesuaian fisik tempat tinggal terhadap naiknya air laut/rob (adaptasi)."
       },
-
-      // NO 44: PG - Aktivitas perkotaan dan peningkatan gas rumah kaca (C4)
       {
         no: 44,
         type: "pg",
@@ -1647,8 +1748,6 @@
         answer: 0,
         explanation: "Aktivitas perkotaan menyumbang gas rumah kaca melalui tiga jalur utama dalam wacana: emisi pembakaran fosil (transportasi & listrik/CO2), dekomposisi sampah organik di TPA (metana/CH4), serta berkurangnya vegetasi penyerap karbon."
       },
-
-      // NO 45: PG - Menghitung besar emisi dari diagram lingkaran (C3)
       {
         no: 45,
         type: "pg",
@@ -1662,16 +1761,10 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230">
             <rect width="520" height="230" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
             <text x="260" y="25" font-family="Arial" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Proporsi Sumber Emisi Gas Rumah Kaca Kota (Total: 800.000 ton CO2e)</text>
-            <!-- Pie Chart center (145, 125), radius 75 -->
-            <!-- Transportasi 40% = 144 deg (from -90 to 54) -->
             <path d="M145,125 L145,50 A75,75 0 0,1 205.7,169.1 Z" fill="#0f766e"/>
-            <!-- Listrik & Industri 35% = 126 deg (from 54 to 180) -->
             <path d="M145,125 L205.7,169.1 A75,75 0 0,1 70,125 Z" fill="#0284c7"/>
-            <!-- Limbah & Sampah 15% = 54 deg (from 180 to 234) -->
             <path d="M145,125 L70,125 A75,75 0 0,1 100.9,64.3 Z" fill="#d97706"/>
-            <!-- Rumah Tangga 10% = 36 deg (from 234 to 270) -->
             <path d="M145,125 L100.9,64.3 A75,75 0 0,1 145,50 Z" fill="#64748b"/>
-            <!-- Legend -->
             <rect x="255" y="62" width="16" height="16" fill="#0f766e"/>
             <text x="278" y="75" font-family="Arial" font-size="13" font-weight="bold" fill="#0f172a">Transportasi: 40%</text>
             <rect x="255" y="94" width="16" height="16" fill="#0284c7"/>
@@ -1693,8 +1786,6 @@
         answer: 1,
         explanation: "Proporsi sektor Listrik & Industri = 35%. Total emisi kota = 800.000 ton CO2e. Besar emisi = 35% × 800.000 = 0,35 × 800.000 = 280.000 ton CO2e."
       },
-
-      // NO 46: PG - Program prioritas penurunan emisi berdasarkan diagram (C5)
       {
         no: 46,
         type: "pg",
@@ -1712,10 +1803,8 @@
           "Pembagian kantong belanja kain di pasar tradisional sebagai satu-satunya program penurunan emisi gas rumah kaca kota."
         ],
         answer: 0,
-        explanation: "Dalam pengambilan keputusan berbasis data (C5), intervensi prioritas diarahkan pada penyumbang masalah terbesar. Sektor transportasi menyumbang 40% (320.000 ton CO2e), sehingga peralihan ke transportasi massal dan kendaraan rendah emisi memberikan dampak reduksi terbesar."
+        explanation: "Dalam pengambilan keputusan berbasis data, intervensi prioritas diarahkan pada penyumbang masalah terbesar. Sektor transportasi menyumbang 40% (320.000 ton CO2e), sehingga peralihan ke transportasi massal dan kendaraan rendah emisi memberikan dampak reduksi terbesar."
       },
-
-      // NO 47: PG - Penanganan kebakaran lahan gambut jangka panjang (C5)
       {
         no: 47,
         type: "pg",
@@ -1735,8 +1824,6 @@
         answer: 0,
         explanation: "Kunci utama mencegah terbakarnya gambut jangka panjang adalah menjaga gambut tetap basah (rewetting) melalui sekat kanal (canal blocking) agar tidak mengering, disertai pemanfaatan ekonomi ramah gambut (paludikultur) tanpa pembakaran."
       },
-
-      // NO 48: PGK - Penyebab mudah terbakarnya lahan gambut (C4)
       {
         no: 48,
         type: "pgk",
@@ -1756,8 +1843,6 @@
         answer: [0, 1],
         explanation: "Dua penyebab utama mudah terbakarnya gambut adalah hilangnya kelembapan alami akibat kanal pengeringan (drainase) dan adanya pemicu api dari aktivitas pembakaran lahan saat kemarau."
       },
-
-      // NO 49: Benar-Salah - Upaya mitigasi perubahan iklim pohon dan listrik (C5)
       {
         no: 49,
         type: "bs",
@@ -1782,10 +1867,8 @@
             correct: "Salah"
           }
         ],
-        explanation: "Pernyataan 1 Benar (hemat listrik mengurangi pembakaran batu bara di PLTU). Pernyataan 2 Benar (pohon adalah penyerap karbon/carbon sink alami). Pernyataan 3 Salah karena pemborosan listrik AC justru meningkatkan emisi gas rumah kaca dan membuang panas ke luar ruangan."
+        explanation: "Pernyataan 1 Benar (hemat listrik mengurangi pembakaran batu bara di PLTU). Pernyataan 2 Benar (pohon adalah penyerap karbon alami). Pernyataan 3 Salah karena pemborosan listrik AC justru meningkatkan emisi gas rumah kaca dan membuang panas ke luar ruangan."
       },
-
-      // NO 50: PGK - Upaya mitigasi perubahan iklim di sekolah (C5)
       {
         no: 50,
         type: "pgk",
@@ -1807,12 +1890,17 @@
       }
     ];
 
-    let totalSeconds = 100 * 60; // 100 menit
+    let totalSeconds = 100 * 60;
     let timerInterval = null;
     let timerStarted = false;
     let timerPaused = false;
     let timerDisabled = false;
     let isSubmitted = false;
+    const questionStatus = {}; // 'belum' | 'terisi' | 'benar' | 'salah'
+
+    quizData.forEach(q => {
+      questionStatus[q.no] = "belum";
+    });
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
@@ -1824,11 +1912,8 @@
       const display = document.getElementById("timerDisplay");
       display.textContent = formatTime(totalSeconds);
       display.classList.remove("paused", "disabled");
-      if (timerDisabled) {
-        display.classList.add("disabled");
-      } else if (timerPaused) {
-        display.classList.add("paused");
-      }
+      if (timerDisabled) display.classList.add("disabled");
+      else if (timerPaused) display.classList.add("paused");
     }
 
     function startTimerIfNeeded() {
@@ -1841,7 +1926,7 @@
             updateTimerUI();
           } else {
             clearInterval(timerInterval);
-            alert("Waktu pengerjaan 100 menit telah habis! Sistem akan mencocokkan jawaban Anda secara otomatis.");
+            alert("Waktu 100 menit telah habis! Jawaban akan dikoreksi otomatis.");
             submitQuiz();
           }
         }
@@ -1851,7 +1936,7 @@
     function togglePauseTimer() {
       if (timerDisabled || isSubmitted) return;
       if (!timerStarted) {
-        alert("Timer belum dimulai. Timer akan otomatis mulai saat Anda mengeklik salah satu pilihan jawaban.");
+        alert("Timer akan otomatis mulai saat Anda mengeklik pilihan jawaban pertama.");
         return;
       }
       timerPaused = !timerPaused;
@@ -1862,8 +1947,7 @@
     function toggleDisableTimer() {
       if (isSubmitted) return;
       timerDisabled = !timerDisabled;
-      const btn = document.getElementById("btnDisableTimer");
-      btn.textContent = timerDisabled ? "Aktifkan Timer" : "Matikan Timer";
+      document.getElementById("btnDisableTimer").textContent = timerDisabled ? "Aktifkan Timer" : "Matikan Timer";
       if (timerDisabled && timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
@@ -1885,12 +1969,49 @@
       updateTimerUI();
     }
 
+    function toggleNumberMap() {
+      const panel = document.getElementById("numberMapPanel");
+      panel.classList.toggle("hidden");
+    }
+
+    function jumpToQuestion(no) {
+      const card = document.getElementById(`qcard-${no}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.querySelectorAll(".map-num-btn").forEach(btn => btn.classList.remove("active-current"));
+        const targetBtn = document.getElementById(`mapbtn-${no}`);
+        if (targetBtn) targetBtn.classList.add("active-current");
+      }
+    }
+
+    function renderNumberMap() {
+      const grid = document.getElementById("numberMapGrid");
+      let html = "";
+      for (let i = 1; i <= 50; i++) {
+        html += `<button type="button" class="map-num-btn" id="mapbtn-${i}" onclick="jumpToQuestion(${i})">${i}</button>`;
+      }
+      grid.innerHTML = html;
+      refreshNumberMapColors();
+    }
+
+    function refreshNumberMapColors() {
+      for (let i = 1; i <= 50; i++) {
+        const btn = document.getElementById(`mapbtn-${i}`);
+        if (!btn) continue;
+        btn.classList.remove("status-terisi", "status-benar", "status-salah");
+        const st = questionStatus[i];
+        if (st === "terisi") btn.classList.add("status-terisi");
+        else if (st === "benar") btn.classList.add("status-benar");
+        else if (st === "salah") btn.classList.add("status-salah");
+      }
+    }
+
     function renderQuiz() {
       const container = document.getElementById("quizContainer");
       const letters = ["A", "B", "C", "D", "E"];
       let html = "";
 
-      quizData.forEach((q, idx) => {
+      quizData.forEach(q => {
         let typeLabel = "Pilihan Ganda (Pilih 1)";
         if (q.type === "pgk") typeLabel = "Pilihan Ganda Kompleks (Pilih 2)";
         if (q.type === "bs") typeLabel = "Benar - Salah";
@@ -1908,19 +2029,19 @@
         let interactionHtml = "";
 
         if (q.type === "pg") {
-          interactionHtml = `<div class="options-list" id="opts-${q.no}">` +
+          interactionHtml = `<div class="options-list">` +
             q.options.map((opt, oIdx) => `
               <label class="option-card" id="card-${q.no}-${oIdx}">
-                <input type="radio" name="q_${q.no}" value="${oIdx}" onchange="handleInteraction(${q.no}, 'pg', ${oIdx})" />
+                <input type="radio" name="q_${q.no}" value="${oIdx}" onchange="handleInteraction(${q.no}, 'pg')" />
                 <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
               </label>
             `).join("") +
           `</div>`;
         } else if (q.type === "pgk") {
-          interactionHtml = `<div class="options-list" id="opts-${q.no}">` +
+          interactionHtml = `<div class="options-list">` +
             q.options.map((opt, oIdx) => `
               <label class="option-card" id="card-${q.no}-${oIdx}">
-                <input type="checkbox" name="q_${q.no}" value="${oIdx}" onchange="handleInteraction(${q.no}, 'pgk', ${oIdx})" />
+                <input type="checkbox" name="q_${q.no}" value="${oIdx}" onchange="handleInteraction(${q.no}, 'pgk')" />
                 <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
               </label>
             `).join("") +
@@ -1932,11 +2053,11 @@
                 <div><strong>Pernyataan ${sIdx + 1}:</strong> ${item.statement}</div>
                 <div class="bs-choices">
                   <label class="bs-label">
-                    <input type="radio" name="q_${q.no}_${sIdx}" value="Benar" onchange="handleInteraction(${q.no}, 'bs', ${sIdx})" />
+                    <input type="radio" name="q_${q.no}_${sIdx}" value="Benar" onchange="handleInteraction(${q.no}, 'bs')" />
                     <span>Benar</span>
                   </label>
                   <label class="bs-label">
-                    <input type="radio" name="q_${q.no}_${sIdx}" value="Salah" onchange="handleInteraction(${q.no}, 'bs', ${sIdx})" />
+                    <input type="radio" name="q_${q.no}_${sIdx}" value="Salah" onchange="handleInteraction(${q.no}, 'bs')" />
                     <span>Salah</span>
                   </label>
                 </div>
@@ -1944,15 +2065,14 @@
             `).join("") +
           `</div>`;
         } else if (q.type === "match") {
-          // Acak urutan pilihan kanan untuk tampilan dropdown agar menantang
-          const shuffledRight = [...q.optionsRight].sort((a, b) => a.localeCompare(b));
+          const sortedRight = [...q.optionsRight].sort((a, b) => a.localeCompare(b));
           interactionHtml = `<div class="sub-item-list">` +
             q.pairs.map((pair, pIdx) => `
               <div class="sub-item-row" id="subrow-${q.no}-${pIdx}">
                 <div><strong>${pIdx + 1}. ${pair.left}</strong></div>
-                <select class="match-select" id="match_${q.no}_${pIdx}" onchange="handleInteraction(${q.no}, 'match', ${pIdx})">
+                <select class="match-select" id="match_${q.no}_${pIdx}" onchange="handleInteraction(${q.no}, 'match')">
                   <option value="">-- Pilih pasangan yang tepat --</option>
-                  ${shuffledRight.map(optR => `<option value="${optR}">${optR}</option>`).join("")}
+                  ${sortedRight.map(optR => `<option value="${optR}">${optR}</option>`).join("")}
                 </select>
               </div>
             `).join("") +
@@ -1983,28 +2103,6 @@
       container.innerHTML = html;
     }
 
-    function handleInteraction(qNo, type, idx) {
-      startTimerIfNeeded();
-
-      if (type === "pg") {
-        const inputs = document.querySelectorAll(`input[name="q_${qNo}"]`);
-        inputs.forEach((inp, i) => {
-          const card = document.getElementById(`card-${qNo}-${i}`);
-          if (inp.checked) card.classList.add("selected");
-          else card.classList.remove("selected");
-        });
-      } else if (type === "pgk") {
-        const inputs = document.querySelectorAll(`input[name="q_${qNo}"]`);
-        inputs.forEach((inp, i) => {
-          const card = document.getElementById(`card-${qNo}-${i}`);
-          if (inp.checked) card.classList.add("selected");
-          else card.classList.remove("selected");
-        });
-      }
-
-      updateProgressCount();
-    }
-
     function isQuestionAnswered(q) {
       if (q.type === "pg") {
         return document.querySelector(`input[name="q_${q.no}"]:checked`) !== null;
@@ -2016,6 +2114,27 @@
         return q.pairs.every((_, pIdx) => document.getElementById(`match_${q.no}_${pIdx}`).value !== "");
       }
       return false;
+    }
+
+    function handleInteraction(qNo, type) {
+      startTimerIfNeeded();
+
+      if (type === "pg" || type === "pgk") {
+        const inputs = document.querySelectorAll(`input[name="q_${qNo}"]`);
+        inputs.forEach((inp, i) => {
+          const card = document.getElementById(`card-${qNo}-${i}`);
+          if (inp.checked) card.classList.add("selected");
+          else card.classList.remove("selected");
+        });
+      }
+
+      const qObj = quizData.find(item => item.no === qNo);
+      if (!isSubmitted && qObj) {
+        questionStatus[qNo] = isQuestionAnswered(qObj) ? "terisi" : "belum";
+        refreshNumberMapColors();
+      }
+
+      updateProgressCount();
     }
 
     function updateProgressCount() {
@@ -2044,6 +2163,7 @@
           const userVal = selected ? parseInt(selected.value, 10) : -1;
           const isRight = userVal === q.answer;
           if (isRight) totalCorrect++;
+          questionStatus[q.no] = isRight ? "benar" : "salah";
 
           q.options.forEach((_, oIdx) => {
             const card = document.getElementById(`card-${q.no}-${oIdx}`);
@@ -2058,6 +2178,7 @@
           const sortedKey = [...q.answer].sort((a, b) => a - b);
           const isRight = sortedUser.length === sortedKey.length && sortedUser.every((v, i) => v === sortedKey[i]);
           if (isRight) totalCorrect++;
+          questionStatus[q.no] = isRight ? "benar" : "salah";
 
           q.options.forEach((_, oIdx) => {
             const card = document.getElementById(`card-${q.no}-${oIdx}`);
@@ -2073,14 +2194,14 @@
             const row = document.getElementById(`subrow-${q.no}-${sIdx}`);
             const chosen = document.querySelector(`input[name="q_${q.no}_${sIdx}"]:checked`);
             const val = chosen ? chosen.value : "";
-            if (val === item.correct) {
-              row.classList.add("correct-answer");
-            } else {
+            if (val === item.correct) row.classList.add("correct-answer");
+            else {
               row.classList.add("wrong-answer");
               allSubRight = false;
             }
           });
           if (allSubRight) totalCorrect++;
+          questionStatus[q.no] = allSubRight ? "benar" : "salah";
           const keySummary = q.items.map((it, idx) => `(${idx + 1}) ${it.correct}`).join(", ");
           keyTitle.textContent = `${allSubRight ? "✅ Semua Pernyataan Benar!" : "❌ Masih Ada Pernyataan Kurang Tepat."} Kunci: ${keySummary}`;
         } else if (q.type === "match") {
@@ -2088,23 +2209,24 @@
           q.pairs.forEach((pair, pIdx) => {
             const row = document.getElementById(`subrow-${q.no}-${pIdx}`);
             const selVal = document.getElementById(`match_${q.no}_${pIdx}`).value;
-            if (selVal === pair.right) {
-              row.classList.add("correct-answer");
-            } else {
+            if (selVal === pair.right) row.classList.add("correct-answer");
+            else {
               row.classList.add("wrong-answer");
               allMatchRight = false;
             }
           });
           if (allMatchRight) totalCorrect++;
+          questionStatus[q.no] = allMatchRight ? "benar" : "salah";
           const keySummary = q.pairs.map((p, idx) => `(${idx + 1}) ${p.right}`).join(" | ");
           keyTitle.textContent = `${allMatchRight ? "✅ Semua Pasangan Benar!" : "❌ Masih Ada Pasangan Kurang Tepat."} Kunci: ${keySummary}`;
         }
 
-        // Disable inputs after submission
         document.querySelectorAll(`#qcard-${q.no} input, #qcard-${q.no} select`).forEach(el => {
           el.disabled = true;
         });
       });
+
+      refreshNumberMapColors();
 
       const finalScore = (totalCorrect / quizData.length) * 100;
       const sName = document.getElementById("studentName").value.trim() || "Peserta Didik";
@@ -2120,6 +2242,7 @@
     }
 
     renderQuiz();
+    renderNumberMap();
   </script>
 </body>
 </html>
